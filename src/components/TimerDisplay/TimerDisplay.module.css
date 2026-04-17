@@ -3,25 +3,29 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: var(--space-8) 0;
+  margin: var(--space-6) 0 var(--space-4);
 }
+
 .ringSvg {
   transform: rotate(-90deg);
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.08));
 }
+
 .trackContent {
   stroke: var(--color-ring-track);
 }
+
 .progressContent {
-  stroke: var(--color-current-mode, var(--color-focus));
   transition: stroke-dashoffset 1s linear, stroke var(--transition-base);
 }
+
 .timeDisplay {
   position: absolute;
-  /* font-family: var(--font-display);
-     Arayüz fontsüz düzgün görünmesi için fallback: */
-  font-family: var(--font-display, monospace);
+  font-family: var(--font-display, 'DM Serif Display', Georgia, serif);
   font-size: var(--text-timer);
   color: var(--color-text-primary);
-  font-weight: 500;
-  letter-spacing: -2px;
+  font-weight: 400;
+  letter-spacing: -3px;
+  line-height: 1;
+  user-select: none;
 }

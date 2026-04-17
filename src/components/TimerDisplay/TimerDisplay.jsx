@@ -4,10 +4,12 @@ import styles from './TimerDisplay.module.css';
 
 const TimerDisplay = memo(function TimerDisplay() {
   const { timeLeft, totalTime, mode } = useTimer();
-  
-  const radius = 104; 
+
+  const size = 280;
+  const strokeWidth = 10;
+  const radius = (size / 2) - (strokeWidth * 2);
   const circumference = 2 * Math.PI * radius;
-  
+
   const fraction = Math.max(timeLeft / totalTime, 0);
   const strokeDashoffset = circumference - (fraction * circumference);
 
@@ -20,25 +22,31 @@ const TimerDisplay = memo(function TimerDisplay() {
 
   return (
     <div className={styles.timerWrapper}>
-      <svg className={styles.ringSvg} width="240" height="240" viewBox="0 0 240 240">
-        <circle 
-          cx="120" cy="120" r={radius} 
+      <svg
+        className={styles.ringSvg}
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        aria-hidden="true"
+      >
+        <circle
+          cx={size / 2} cy={size / 2} r={radius}
           className={styles.trackContent}
-          strokeWidth="8"
+          strokeWidth={strokeWidth}
           fill="transparent"
         />
-        <circle 
-          cx="120" cy="120" r={radius} 
+        <circle
+          cx={size / 2} cy={size / 2} r={radius}
           className={styles.progressContent}
           style={{ stroke: progressColor }}
-          strokeWidth="8"
+          strokeWidth={strokeWidth}
           fill="transparent"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
           strokeLinecap="round"
         />
       </svg>
-      <div className={styles.timeDisplay}>
+      <div className={styles.timeDisplay} aria-live="polite" aria-atomic="true">
         <span>{minutes}:{seconds}</span>
       </div>
     </div>
