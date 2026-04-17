@@ -7,52 +7,129 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: auto; /* Kalan boşluğu doldurup en alta iter */
+  margin-top: auto;
   box-shadow: var(--shadow-sm);
+  gap: var(--space-3);
 }
+
 .infoArea {
   display: flex;
   gap: var(--space-3);
   align-items: center;
+  min-width: 0;
+  flex: 1;
 }
+
 .musicIcon {
   font-size: var(--text-xl);
   opacity: 0.8;
+  flex-shrink: 0;
 }
+
 .trackInfo {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
+
 .trackName {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-text-primary);
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
 .trackSource {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   margin: 0;
   margin-top: 2px;
 }
+
+.rightArea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.volumeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.volIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.volumeSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-current-mode, var(--color-focus));
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.volumeSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+.volumeSlider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-current-mode, var(--color-focus));
+  cursor: pointer;
+  border: none;
+}
+
 .playbackControls {
   display: flex;
   align-items: center;
+  gap: var(--space-2);
 }
+
 .playBtn {
   background: var(--color-surface-2);
   border: none;
   border-radius: var(--radius-full);
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-text-primary);
-  font-size: var(--text-base);
+  font-size: 14px;
   cursor: pointer;
   transition: var(--transition-fast);
 }
-.playBtn:hover {
+
+.playBtn:hover:not(:disabled) {
   background: var(--color-border);
+  transform: scale(1.1);
+}
+
+.playBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }

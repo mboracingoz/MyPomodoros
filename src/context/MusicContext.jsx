@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { musicPlayer } from '../services/music/musicPlayerService';
 
 const MusicContext = createContext();
@@ -7,22 +7,34 @@ export function MusicProvider({ children }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [trackName, setTrackName] = useState('Bağlanıyor...');
   const [isLoading, setIsLoading] = useState(true);
+  const [volume, setVolume] = useState(70);
   
   const playlists = musicPlayer.getPlaylists();
-  const [currentPlaylist, setCurrentPlaylist] = useState(playlists[0]);
+  const [currentPlaylist] = useState(playlists[0]);
+  
+  const hasInitialized = useRef(false);
 
   useEffect(() => {
-    // Youtube Iframe API'nin renderlanması için küçük gizli bir div atıyoruz.
-    const container = document.createElement('div');
-    container.id = 'yt-player-container';
-    container.style.display = 'none';
-    document.body.appendChild(container);
+    if (hasInitialized.current) return;
+    hasInitialized.current = true;
+
+    // React'in DOM'dan haberi olmaması için (crash engelleme) manuel yaratılır
+    const ytWrapper = document.createElement('div');
+    ytWrapper.style.position = 'absolute';
+    ytWrapper.style.top = '-9999px';
+    ytWrapper.style.width = '1px';
+    ytWrapper.style.height = '1px';
+    ytWrapper.style.opacity = '0.01';
+    
+    const ytContainer = document.createElement('div');
+    ytContainer.id = 'yt-player-container';
+    ytWrapper.appendChild(ytContainer);
+    
+    document.body.appendChild(ytWrapper);
 
     musicPlayer.init('yt-player-container', (stateCode) => {
-      // 1: PLAYING, 2: PAUSED, 0: ENDED, 3: BUFFERING
       if (stateCode === 1) {
         setIsPlaying(true);
-        // Youtube veriyi gecikmeli verebilir (Bufferingden sonra)
         setTimeout(() => setTrackName(musicPlayer.getTrackName()), 1500);
       } else if (stateCode === 2 || stateCode === 0) {
         setIsPlaying(false);
@@ -31,11 +43,12 @@ export function MusicProvider({ children }) {
       setIsLoading(false);
       setTrackName('Hazır - Oynata Basın');
       musicPlayer.loadPlaylistData(currentPlaylist);
+    }).catch(err => {
+      console.error(err);
+      setIsLoading(false);
+      setTrackName('Fallback Aktif');
     });
 
-    return () => {
-      document.body.removeChild(container);
-    };
   }, [currentPlaylist]);
 
   const togglePlay = () => {
@@ -44,7 +57,7 @@ export function MusicProvider({ children }) {
       musicPlayer.pause();
     } else {
       musicPlayer.play();
-      setTrackName(musicPlayer.getTrackName());
+      setTrackName('Yükleniyor...');
     }
   };
 
@@ -53,14 +66,21 @@ export function MusicProvider({ children }) {
     musicPlayer.next();
   };
 
+  const setVolumeLevel = (v) => {
+    setVolume(v);
+    musicPlayer.setVolume(v);
+  };
+
   return (
     <MusicContext.Provider value={{
       isPlaying,
       trackName,
       isLoading,
+      volume,
       currentPlaylist,
       togglePlay,
-      nextTrack
+      nextTrack,
+      setVolumeLevel
     }}>
       {children}
     </MusicContext.Provider>

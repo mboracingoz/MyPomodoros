@@ -4,45 +4,46 @@
     "label": "Lofi Hip-Hop",
     "emoji": "🎵",
     "description": "Rahatlatıcı lofi ritimler",
-    "playlist_id": "PLQkQfzsIUwRYJLDSUMKqRMnhvdoiVY1JV",
-    "source": "youtube",
-    "genre_id_fma": 113,
+    "videoIds": [
+      "jfKfPfyJRdk",
+      "4xDzrJKXOOY",
+      "lTRiuFIWV54",
+      "DWcJFNfaw9c",
+      "Na0w3Mz46GA"
+    ],
     "default": true
-  },
-  {
-    "id": "ambient",
-    "label": "Ambient",
-    "emoji": "🌫️",
-    "description": "Sessiz atmosferik sesler",
-    "playlist_id": "PLbpi6ZahtOH6Ar_3GPy3workid5TkrvZT",
-    "source": "youtube",
-    "genre_id_fma": 113
   },
   {
     "id": "jazz",
     "label": "Jazz Vibes",
     "emoji": "🎷",
     "description": "Hafif caz melodileri",
-    "playlist_id": "PLNrJ1pLNkGJzGpEKjxiLfJVHvTPq7a6MZ",
-    "source": "youtube",
-    "genre_id_fma": 17
+    "videoIds": [
+      "Dx5qFachd3A",
+      "NJuSStkIZBg",
+      "VMAPTo7RVCo"
+    ]
   },
   {
     "id": "classical",
     "label": "Klasik",
     "emoji": "🎻",
     "description": "Odaklanma için klasik müzik",
-    "playlist_id": "PL4fGSI1pDJn5kI81J1fwiWT5826LhT2tA",
-    "source": "youtube",
-    "genre_id_fma": 5
+    "videoIds": [
+      "SXPfXTRnBME",
+      "7OvRxA7LCOM",
+      "XH-UWYkBJNw"
+    ]
   },
   {
     "id": "nature",
     "label": "Doğa Sesleri",
     "emoji": "🌿",
     "description": "Yağmur, orman, dere sesleri",
-    "playlist_id": "PL3JqL8nBFvT5Q9Mw8NKhqBBvMYIeD6G9c",
-    "source": "youtube",
-    "genre_id_fma": null
+    "videoIds": [
+      "mPZkdNFkNps",
+      "q76bMs-NwRk",
+      "V1bFr2SWP1I"
+    ]
   }
 ]
