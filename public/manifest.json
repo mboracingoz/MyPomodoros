@@ -1,0 +1,16 @@
+{
+  "name": "Pomodoro Focus",
+  "short_name": "Pomodoro",
+  "description": "Sıfır domain ücreti ile çalışan, tam istemci taraflı odaklanma uygulaması.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F5F2EC",
+  "theme_color": "#B5876A",
+  "icons": [
+    {
+      "src": "/vite.svg", 
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

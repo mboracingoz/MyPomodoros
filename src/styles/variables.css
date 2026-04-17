@@ -1,0 +1,95 @@
+/* CSS Değişkenleri — variables.css */
+/* Bu dosya tüm CSS custom property'leri içerir. */
+/* Renk paleti, tipografi, boşluklar, geçiş süreleri. */
+:root {
+  /* === RENKLER === */
+
+  /* Arka Plan */
+  --color-bg:           #F5F2EC;
+  --color-surface:      #EDE9E0;
+  --color-surface-2:    #E4DFD4;
+  --color-border:       #D4CEC3;
+
+  /* Mod Renkleri */
+  --color-focus:        #B5876A;
+  --color-short-break:  #7A9E8E;
+  --color-long-break:   #8B9EC5;
+
+  /* Metin */
+  --color-text-primary:   #3D3830;
+  --color-text-secondary: #7A7269;
+  --color-text-muted:     #ADA69C;
+
+  /* Aksanlar */
+  --color-accent:       #C4956A;
+  --color-accent-hover: #B5845A;
+  --color-success:      #7A9E8E;
+  --color-ring-track:   #DDD8CF;
+
+  /* === TİPOGRAFİ === */
+  --font-display: 'DM Serif Display', Georgia, serif;   /* Sayaç rakamları */
+  --font-body:    'DM Sans', system-ui, sans-serif;      /* Arayüz metni    */
+  --font-mono:    'DM Mono', monospace;                  /* Yardımcı        */
+
+  /* Font boyutları */
+  --text-timer:  4.5rem;   /* MM:SS gösterimi   */
+  --text-xl:     1.25rem;
+  --text-lg:     1.125rem;
+  --text-base:   1rem;
+  --text-sm:     0.875rem;
+  --text-xs:     0.75rem;
+
+  /* === BOŞLUKLAR === */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+
+  /* === KÖŞE YUVARLAMA === */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-full: 9999px;
+
+  /* === GEÇİŞLER === */
+  --transition-fast:   120ms ease;
+  --transition-base:   220ms ease;
+  --transition-slow:   400ms ease;
+
+  /* === GÖLGE === */
+  --shadow-sm: 0 1px 3px rgba(61, 56, 48, 0.06);
+  --shadow-md: 0 4px 16px rgba(61, 56, 48, 0.08);
+
+  /* === SAYAÇ HALKASI === */
+  --ring-size:        220px;
+  --ring-stroke:      8px;
+  --ring-radius:      104px;
+
+  /* Mevcut moda göre dinamik renk (JS ile güncellenir) */
+  --color-current-mode: var(--color-focus);
+}
+
+/* Dark mode (sistem tercihi) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:           #1E1C19;
+    --color-surface:      #28251F;
+    --color-surface-2:    #312D26;
+    --color-border:       #3D3830;
+
+    --color-text-primary:   #E8E4DC;
+    --color-text-secondary: #9E9890;
+    --color-text-muted:     #6B6560;
+
+    --color-ring-track:   #3D3830;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+}
