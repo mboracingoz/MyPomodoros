@@ -2,7 +2,7 @@
   "name": "my-pomodoro",
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://mboracingoz.github.io/MyPomodoro",
+  "homepage": "https://mboracingoz.github.io/MyPomodoros",
   "type": "module",
   "scripts": {
     "dev": "vite",
