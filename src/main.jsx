@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './styles/index.css'
 import App from './App.jsx'
 import { TimerProvider } from './context/TimerContext.jsx'
+import { MusicProvider } from './context/MusicContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <TimerProvider>
-      <App />
-    </TimerProvider>
+    <MusicProvider>
+      <TimerProvider>
+        <App />
+      </TimerProvider>
+    </MusicProvider>
   </StrictMode>,
 )
