@@ -1,0 +1,19 @@
+.appContainer {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Üstten başlar */
+  padding: var(--space-4);
+  /* Mobilde ve tablette taşmayı önlemek için */
+  overflow-x: hidden;
+}
+
+.layoutWrapper {
+  width: 100%;
+  max-width: 420px; /* Tablet / Mobil ölçüsü */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Toplam dikey alanı kaplayıp music panel'i alta itmesi için: */
+  min-height: calc(100vh - (var(--space-4) * 2));
+}

@@ -1,0 +1,43 @@
+.controlsContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+.primaryButton {
+  background-color: var(--color-current-mode, var(--color-focus));
+  color: var(--color-bg);
+  border: none;
+  font-size: var(--text-lg);
+  font-weight: bold;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+  min-width: 160px;
+}
+.primaryButton:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+}
+.secondaryButton {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xl);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+.secondaryButton:hover {
+  background-color: var(--color-surface-2);
+  color: var(--color-text-primary);
+}

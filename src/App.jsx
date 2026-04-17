@@ -1,12 +1,22 @@
+import Header from './components/Header/Header';
+import Modes from './components/Modes/Modes';
+import TimerDisplay from './components/TimerDisplay/TimerDisplay';
+import Controls from './components/Controls/Controls';
+import MusicPanel from './components/MusicPanel/MusicPanel';
+import styles from './App.module.css';
+
 function App() {
   return (
-    <main style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', flexDirection: 'column' }}>
-      <h1>🍅 Pomodoro & Odaklanma</h1>
-      <p style={{ marginTop: '1rem', color: 'var(--color-text-secondary)' }}>
-        Faz 1 Kurulumu Başarılı!
-      </p>
-    </main>
-  )
+    <div className={styles.appContainer}>
+      <main className={styles.layoutWrapper}>
+        <Header />
+        <Modes />
+        <TimerDisplay />
+        <Controls />
+        <MusicPanel />
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
