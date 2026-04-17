@@ -6,8 +6,43 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   background-color: var(--color-bg);
   color: var(--color-text-primary);
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height (mobile safe area) */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar özelleştirme */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+
+/* Focus aksesibilite halkası */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Tablet breakpoint: 640px ve üstü */
+@media (min-width: 640px) {
+  :root {
+    --text-timer: 5.5rem;
+    --space-8: 40px;
+  }
+}
+
+/* Desktop breakpoint: 1024px ve üstü */
+@media (min-width: 1024px) {
+  :root {
+    --text-timer: 6rem;
+  }
 }

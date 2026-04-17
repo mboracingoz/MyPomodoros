@@ -1,19 +1,44 @@
 .appContainer {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
-  align-items: flex-start; /* Üstten başlar */
+  align-items: flex-start;
   padding: var(--space-4);
-  /* Mobilde ve tablette taşmayı önlemek için */
   overflow-x: hidden;
 }
 
 .layoutWrapper {
   width: 100%;
-  max-width: 420px; /* Tablet / Mobil ölçüsü */
+  max-width: 420px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Toplam dikey alanı kaplayıp music panel'i alta itmesi için: */
-  min-height: calc(100vh - (var(--space-4) * 2));
+  min-height: calc(100dvh - (var(--space-4) * 2));
+}
+
+/* Tablet: Kart görünümü */
+@media (min-width: 640px) {
+  .appContainer {
+    align-items: center;
+    padding: var(--space-8);
+  }
+
+  .layoutWrapper {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-8) var(--space-6);
+    min-height: auto;
+    max-width: 460px;
+  }
+}
+
+/* Desktop: Biraz daha geniş kart */
+@media (min-width: 1024px) {
+  .layoutWrapper {
+    max-width: 500px;
+    padding: var(--space-10) var(--space-8);
+  }
 }
